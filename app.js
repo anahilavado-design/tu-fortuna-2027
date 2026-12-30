@@ -9,12 +9,12 @@ var T={
   faces:["Elegir violeta","Elegir lavanda","Elegir menta","Elegir papel"],word:"La palabra",song:"La canción que la inspiró",ctx:"De dónde salió",expl:"Tu fortuna, explicada",whyHan:"Tu hangul",hanTxt:"Hangul es el alfabeto coreano. Lo puse aquí para mezclar BTS (Corea) con la fortuna: tu mensaje, resumido en algo más pequeñito.",extra:"Dato extra",close:"Cerrar",
   gift:["Regalar una galleta","Solo el link: la otra persona abre su propia fortuna"],send:["Enviar mi fortuna","Comparte la fortuna que te tocó"],copy:["Copiar texto","Para pegar donde quieras"],
   imgs:"Guardar una imagen",i1:"Solo la frase",i2:"Historia completa",i3:"La palabra",copied:"Texto copiado",imgfail:"No pude preparar las imágenes. Prueba de nuevo.",copyfail:"No se pudo copiar. Selecciona el texto de la fortuna.",saved:"Imagen lista",
-  giftMsg:"Te regalo una galleta de la fortuna ✨ Tócala y descubre la tuya:",insp:"inspirada en",label:"TU FORTUNA 2027",sig:"De Ani, para ti.",doc:"Tu fortuna 2027",langName:"es"},
+  giftMsg:"Te regalo una galleta de la fortuna 🥠 Tócala y descubre la tuya:",insp:"inspirada en",label:"TU FORTUNA 2027",sig:"De Ani, para ti.",doc:"Tu fortuna 2027",langName:"es"},
  en:{title:"Your 2027<br>fortune",tap:"Tap a face",back:"The story behind your fortune",share:"Share",again:"Another fortune",lema:"From an ARMY to everyone",about:"About the project",
   faces:["Choose violet","Choose lavender","Choose mint","Choose paper"],word:"The word",song:"The song that inspired it",ctx:"Where it comes from",expl:"Your fortune, explained",whyHan:"Your hangul",hanTxt:"Hangul is the Korean alphabet. I put it here to mix BTS (Korea) with the fortune: your message, boiled down to something smaller.",extra:"Extra",close:"Close",
   gift:["Send a fortune cookie","Just the link: they open their own fortune"],send:["Send my fortune","Share the fortune you got"],copy:["Copy text","To paste anywhere"],
   imgs:"Save an image",i1:"Just the phrase",i2:"Full story",i3:"The word",copied:"Text copied",imgfail:"Couldn't prepare the images. Try again.",copyfail:"Couldn't copy. Select the fortune text instead.",saved:"Image ready",
-  giftMsg:"I'm sending you a fortune cookie ✨ Open it and find yours:",insp:"inspired by",label:"YOUR 2027 FORTUNE",sig:"From Ani, for you.",doc:"Your 2027 fortune",langName:"en"}
+  giftMsg:"I'm sending you a fortune cookie 🥠 Open it and find yours:",insp:"inspired by",label:"YOUR 2027 FORTUNE",sig:"From Ani, for you.",doc:"Your 2027 fortune",langName:"en"}
 };
 var lang=(qs.get("lang")||(location.hash==="#en"?"en":""))||((navigator.language||"es").toLowerCase().indexOf("es")===0?"es":"en");
 if(!T[lang])lang="es";
@@ -173,7 +173,7 @@ document.addEventListener("click",function(e){
 function shareUrl(src){var u=new URL(location.href);u.search="";u.hash="";u.searchParams.set("src",src);if(lang==="en")u.searchParams.set("lang","en");return u.toString()}
 function copyText(o){
   var t=T[lang],f=F(o);
-  return "✨ "+f.phrase+" — "+o.han+"\n("+o.han+" = "+o.rom+", \""+f.mean+"\" · "+t.insp+" "+o.song+" · "+o.artist+")";
+  return "🥠 "+f.phrase+" — "+o.han+"\n("+o.han+" = "+o.rom+", \""+f.mean+"\" · "+t.insp+" "+o.song+" · "+o.artist+")";
 }
 function status(m){$("#shStatus").textContent=m}
 async function wa(text){

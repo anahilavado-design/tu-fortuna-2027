@@ -1,7 +1,7 @@
 /* Configuración editable sin tocar la lógica */
 window.FT_CONFIG = {
   // Endpoint de métricas privadas (vacío = desactivado). Tras desplegar las funciones de /api usa "/api/track".
-  metricsEndpoint: "",
+  metricsEndpoint: "/api/track",
   // Texto de "Sobre el proyecto" (en tus palabras)
   about: {
     es: [

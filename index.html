@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tu fortuna 2027</title>
+<meta name="description" content="Una galleta de la fortuna de papel para empezar el año. A paper fortune cookie to start the year.">
+<meta name="theme-color" content="#0A0E3F">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tu fortuna 2027 · Your 2027 fortune">
+<meta property="og:description" content="Toca una cara y abre tu galleta · Tap a face and open your cookie">
+<meta property="og:image" content="https://fortunetellerfromanarmy.vercel.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/source-serif-4-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/piquito-a.webp" as="image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+<div class="page">
+  <header class="top">
+    <div class="langs" role="group" aria-label="Idioma / Language">
+      <button type="button" data-lang="es" aria-pressed="true">ES</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="sEntry" class="screen" aria-labelledby="hTitle">
+      <h1 id="hTitle" class="title"></h1>
+      <div class="gallito" id="gallito">
+        <img class="gf gA" src="assets/piquito-a.webp" alt="" width="800" height="800" decoding="async">
+        <img class="gf gB" src="assets/piquito-b.webp" alt="" width="800" height="800" decoding="async">
+        <img class="gf gC" src="assets/piquito-c.webp" alt="" width="800" height="800" decoding="async">
+        <div class="faces" role="group">
+          <button type="button" class="face f-vio" data-i="0"></button>
+          <button type="button" class="face f-lav" data-i="1"></button>
+          <button type="button" class="face f-min" data-i="2"></button>
+          <button type="button" class="face f-pap" data-i="3"></button>
+        </div>
+      </div>
+      <p class="tap" id="tTap"></p>
+      <svg class="arrow" viewBox="0 0 60 26" fill="none" stroke="#00D9C0" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M30 24 C30 14 26 8 18 4"/><path d="M12 12 L18 3 L27 6"/></svg>
+    </section>
+
+    <section id="sReveal" class="screen" hidden>
+      <div class="rv" id="rv">
+        <div class="fwrap" id="fwrap">
+          <div class="paper" id="paper"><p class="ftext" id="ftext" tabindex="-1"></p>
+            <svg class="heart" id="heart" viewBox="0 0 26 24" fill="none" stroke="#6B4FBB" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path id="heartP" d=""/></svg></div>
+        </div>
+        <div class="cookie" id="cookie" aria-hidden="true">
+          <img class="ck whole" src="assets/cookie-whole.webp" alt="" width="800" height="800">
+          <img class="ck half hl" src="assets/cookie-left.webp" alt="" width="800" height="800">
+          <img class="ck half hr" src="assets/cookie-right.webp" alt="" width="800" height="800">
+          <div class="crumbs" id="crumbs"></div>
+          <svg class="rays" viewBox="0 0 44 38" fill="none" stroke="#00D9C0" stroke-width="3" stroke-linecap="round"><path d="M5 30 L14 17"/><path d="M22 20 L24 4"/><path d="M36 24 L44 13"/></svg>
+        </div>
+      </div>
+      <div class="acts" id="acts">
+        <button type="button" class="act link" id="bBack"></button>
+        <div class="row">
+          <button type="button" class="act" id="bShare"></button>
+          <span class="sep" aria-hidden="true"></span>
+          <button type="button" class="act" id="bAgain"></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p id="tLema"></p>
+    <button type="button" class="link small" id="bAbout"></button>
+  </footer>
+</div>
+
+<!-- Historia detrás -->
+<dialog id="dBack" aria-labelledby="dBackT"><div class="sheet">
+  <div class="grab" aria-hidden="true"></div>
+  <div class="shead"><h2 id="dBackT"></h2><button type="button" class="x" data-close aria-label="Cerrar"></button></div>
+  <div class="sbody" id="backBody"></div>
+</div></dialog>
+
+<!-- Compartir -->
+<dialog id="dShare" aria-labelledby="dShareT"><div class="sheet">
+  <div class="grab" aria-hidden="true"></div>
+  <div class="shead"><h2 id="dShareT"></h2><button type="button" class="x" data-close aria-label="Cerrar"></button></div>
+  <div class="sbody">
+    <ul class="opts">
+      <li><button type="button" id="oGift"></button></li>
+      <li><button type="button" id="oSend"></button></li>
+      <li><button type="button" id="oCopy"></button></li>
+    </ul>
+    <p class="lab" id="lImg"></p>
+    <div class="thumbs" id="thumbs"></div>
+    <p class="status" id="shStatus" role="status" aria-live="polite"></p>
+  </div>
+</div></dialog>
+
+<!-- Sobre el proyecto -->
+<dialog id="dAbout" aria-labelledby="dAboutT"><div class="sheet">
+  <div class="grab" aria-hidden="true"></div>
+  <div class="shead"><h2 id="dAboutT"></h2><button type="button" class="x" data-close aria-label="Cerrar"></button></div>
+  <div class="sbody" id="aboutBody"></div>
+</div></dialog>
+
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

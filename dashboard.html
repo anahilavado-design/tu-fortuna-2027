@@ -1,6 +1,6 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Métricas</title>
 <style>body{font:16px/1.5 system-ui;background:#0A0E3F;color:#F5F5F0;margin:0;padding:24px;max-width:520px}h1{font-weight:600}.g{display:grid;grid-template-columns:1fr 1fr;gap:12px}.c{background:#F5F5F0;color:#0A0E3F;border-radius:14px;padding:16px}.c b{display:block;font-size:34px}</style></head>
 <body><h1>Tu fortuna 2027 · métricas desde el lanzamiento</h1><div class="g" id="g"></div><p id="ch"></p>
-<script>var k=new URLSearchParams(location.search).get("key")||"";fetch("/api/stats?key="+encodeURIComponent(k)).then(r=>r.json()).then(d=>{if(d.error){g.textContent="Sin acceso";return}
+<script>var k=new URLSearchParams(location.search).get("key")||"";fetch("/api/stats?key="+encodeURIComponent(k)).then(r=>r.text()).then(t=>{var d;try{d=JSON.parse(t)}catch(e){g.textContent="Error: "+t.slice(0,200);return}if(d.error){g.textContent=d.error==="no"?"Sin acceso":"Error: "+d.error+(d.detalle?" · "+d.detalle:"");return}
 [["Galletas abiertas",d.galletas],["Toques en WhatsApp",d.whatsapp],["Textos copiados",d.copiados],["Aperturas",d.aperturas]].forEach(x=>g.insertAdjacentHTML("beforeend",'<div class="c"><b>'+x[1]+"</b>"+x[0]+"</div>"));
-ch.textContent="Por canal: "+Object.entries(d.porCanal).map(e=>e.join(" ")).join(" · ")})</script></body></html>
+ch.textContent="Por canal: "+Object.entries(d.porCanal).map(e=>e.join(" ")).join(" · ")}).catch(e=>{g.textContent="Error: "+e.message})</script></body></html>

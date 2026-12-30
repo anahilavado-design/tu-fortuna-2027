@@ -170,7 +170,7 @@ document.addEventListener("click",function(e){
 });
 
 /* ---------- compartir ---------- */
-function shareUrl(src){var u=new URL(location.href);u.search="";u.hash="";u.searchParams.set("src",src);if(lang==="en")u.searchParams.set("lang","en");return u.toString()}
+function shareUrl(src){var u=new URL(location.href);u.search="";u.hash="";u.searchParams.set("src",src);u.searchParams.set("v","2");if(lang==="en")u.searchParams.set("lang","en");return u.toString()}
 function copyText(o){
   var t=T[lang],f=F(o);
   return "🥠 "+f.phrase+" — "+o.han+"\n("+o.han+" = "+o.rom+", \""+f.mean+"\" · "+t.insp+" "+o.song+" · "+o.artist+")";
